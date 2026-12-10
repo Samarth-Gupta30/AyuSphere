@@ -1,0 +1,572 @@
+@import "tailwindcss";
+
+/* stylelint-disable at-rule-no-unknown -- Tailwind CSS v4 directive */
+@custom-variant dark (&:where(.dark, .dark *));
+/* stylelint-enable at-rule-no-unknown */
+
+
+/* =========================================================
+   BRAND COLORS
+   ========================================================= */
+
+:root {
+  --color-teal-300: #9bd5d0;
+  --color-teal-400: #69bcb5;
+  --color-teal-500: #287e79;
+  --color-teal-600: #216965;
+  --color-teal-700: #1a5452;
+
+  --color-cyan-300: #ffe0a3;
+  --color-cyan-400: #ffd078;
+  --color-cyan-500: #e5a63a;
+  --color-cyan-600: #c98621;
+  --color-cyan-700: #a66b19;
+
+  --brand-ink: #171a1f;
+  --brand-ink-soft: #252a31;
+
+  --brand-copper: #a96c3c;
+  --brand-gold: #c5964e;
+
+  --brand-paper: #f7f5f0;
+  --brand-line: #dce3e1;
+
+  --clinical-teal: #287e79;
+  --clinical-ink: #102b3a;
+  --clinical-copper: #a96c3c;
+}
+
+
+/* =========================================================
+   APPLICATION THEME VARIABLES
+   ========================================================= */
+
+/* Light theme */
+:root {
+  --color-page: #f3f6f5;
+  --color-surface: #f8faf9;
+  --color-card: #ffffff;
+
+  --color-text-primary: #172c38;
+  --color-text-secondary: #586b72;
+  --color-text-muted: #819096;
+
+  --color-border: #d9e2e0;
+  --color-border-subtle: #e9efed;
+
+  --color-hover: #f0f5f3;
+
+  --color-input: #ffffff;
+}
+
+/* Dark theme */
+.dark {
+  --color-page: #101a20;
+  --color-surface: #17242b;
+  --color-card: #1b2a31;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+
+  --color-border: #34464d;
+  --color-border-subtle: #293b42;
+
+  --color-hover: #22343a;
+
+  --color-input: #0f172a;
+}
+
+
+/* =========================================================
+   GLOBAL STYLES
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family:
+    "IBM Plex Sans",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: var(--color-page);
+  color: var(--color-text-primary);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   COMMON PAGE UTILITIES
+   ========================================================= */
+
+.page-wrap {
+  min-height: calc(100vh - 76px);
+}
+
+.page-header {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+
+  color: var(--brand-copper);
+}
+
+.page-title {
+  margin-top: 0.35rem;
+
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+
+  font-weight: 800;
+
+  letter-spacing: -0.04em;
+
+  color: var(--color-text-primary);
+}
+
+.page-subtitle {
+  margin-top: 0.45rem;
+
+  color: var(--color-text-secondary);
+
+  font-size: 0.9rem;
+
+  line-height: 1.6;
+}
+
+.section-title {
+  margin-bottom: 1.4rem;
+
+  font-size: 1.05rem;
+
+  font-weight: 800;
+
+  color: var(--color-text-primary);
+}
+
+
+/* =========================================================
+   SURFACES / CARDS
+   ========================================================= */
+
+.surface {
+  border: 1px solid var(--brand-line);
+
+  border-radius: 0.7rem;
+
+  background: var(--color-card);
+
+  padding: 1.25rem;
+
+  box-shadow: 0 1px 2px rgba(20, 42, 48, 0.035);
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dark .surface {
+  border-color: var(--color-border);
+
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+
+/* =========================================================
+   FORM ELEMENTS
+   ========================================================= */
+
+.field-label {
+  display: block;
+
+  margin-bottom: 0.45rem;
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+  color: var(--color-text-secondary);
+}
+
+.field-input {
+  width: 100%;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: 0.45rem;
+
+  background: var(--color-input);
+
+  padding: 0.72rem 0.85rem;
+
+  font-size: 0.9rem;
+
+  color: var(--color-text-primary);
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.field-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.field-input:focus {
+  border-color: var(--brand-copper);
+
+  box-shadow:
+    0 0 0 4px rgba(211, 107, 58, 0.1);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn-primary {
+  border-radius: 0.45rem;
+
+  background: var(--brand-ink);
+
+  color: #fff;
+
+  padding: 0.7rem 1rem;
+
+  font-size: 0.85rem;
+
+  font-weight: 750;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #30353d;
+
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.dark .btn-primary {
+  background: #f8fafc;
+
+  color: #0b2239;
+}
+
+.dark .btn-primary:hover {
+  background: #e2e8f0;
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-border);
+
+  border-radius: 0.45rem;
+
+  background: var(--color-card);
+
+  color: var(--color-text-secondary);
+
+  padding: 0.7rem 1rem;
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-hover);
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+.back-link {
+  color: var(--brand-copper);
+
+  font-size: 0.82rem;
+
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   ERROR STATES
+   ========================================================= */
+
+.error-box {
+  border: 1px solid #fecaca;
+
+  border-radius: 0.8rem;
+
+  background: #fff1f2;
+
+  padding: 0.8rem;
+
+  color: #b42318;
+
+  font-size: 0.82rem;
+}
+
+.dark .error-box {
+  border-color: #7f1d1d;
+
+  background: #450a0a;
+
+  color: #fecaca;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+
+/* =========================================================
+   SEMANTIC THEME UTILITIES
+   ========================================================= */
+
+@layer utilities {
+  /* Backgrounds */
+
+  .bg-page {
+    background-color: var(--color-page);
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  .bg-card {
+    background-color: var(--color-card);
+  }
+
+  .bg-hover {
+    background-color: var(--color-hover);
+  }
+
+  .bg-input {
+    background-color: var(--color-input);
+  }
+
+
+  /* Text */
+
+  .text-primary {
+    color: var(--color-text-primary);
+  }
+
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .text-muted {
+    color: var(--color-text-muted);
+  }
+
+
+  /* Borders */
+
+  .border-app {
+    border-color: var(--color-border);
+  }
+
+  .border-subtle {
+    border-color: var(--color-border-subtle);
+  }
+}
+
+
+/* =========================================================
+   DARK MODE TRANSITION
+   ========================================================= */
+
+html,
+body,
+#root {
+  background-color: var(--color-page);
+}
+
+body,
+header,
+aside,
+main,
+section,
+article,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* AIIA workspace visual language: restrained surfaces, crisp controls, and
+   readable operational data. Kept global so existing routes stay consistent. */
+.rounded-2xl { border-radius: 0.7rem; }
+.rounded-xl { border-radius: 0.55rem; }
+.rounded-lg { border-radius: 0.4rem; }
+.shadow-xl, .shadow-2xl, .shadow-lg { box-shadow: 0 8px 24px rgba(20, 42, 48, 0.1); }
+.dark .shadow-xl, .dark .shadow-2xl, .dark .shadow-lg { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24); }
+
+main {
+  background-image: linear-gradient(to bottom, rgba(40, 126, 121, 0.018), transparent 240px);
+}
+
+main h1, main h2, main h3 { letter-spacing: -0.025em; }
+main .border-app.bg-card,
+main .border-app.bg-surface {
+  box-shadow: 0 1px 2px rgba(20, 42, 48, 0.035);
+}
+main .border-b.border-subtle,
+main .border-b.border-app { border-color: var(--color-border-subtle); }
+main table { border-collapse: separate; border-spacing: 0; }
+main thead th { font-size: 0.65rem; letter-spacing: 0.09em; }
+main tbody tr { transition: background-color 140ms ease; }
+main tbody td { vertical-align: middle; }
+main input, main select, main textarea {
+  border-radius: 0.4rem;
+  border-color: var(--color-border);
+}
+main input:focus-visible, main select:focus-visible, main textarea:focus-visible,
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #4c9b94;
+  outline-offset: 2px;
+}
+
+/* Consistent brand accents across pages that still use the original utility
+   classes, including forms, audit rows, detail views, and empty states. */
+.text-cyan-700 { color: #287e79; }
+.text-cyan-800 { color: #216965; }
+.text-cyan-600 { color: #368d86; }
+.dark .text-cyan-300, .dark .text-cyan-400 { color: #8bd0c8; }
+.bg-cyan-50 { background-color: #e9f4f2; }
+.bg-cyan-100 { background-color: #d8ece8; }
+.border-cyan-100, .border-cyan-200 { border-color: #c8e1dc; }
+.dark .bg-cyan-950\/40 { background-color: rgba(35, 92, 86, 0.28); }
+.dark .border-cyan-800 { border-color: #376d68; }
+
+main .bg-card { background-color: var(--color-card); }
+main .bg-hover { background-color: var(--color-hover); }
+main .border-app { border-color: var(--color-border); }
+main .border-subtle { border-color: var(--color-border-subtle); }
+main .bg-white { background-color: var(--color-card); }
+main .bg-slate-50, main .bg-gray-50 { background-color: var(--color-surface); }
+main .text-slate-900, main .text-gray-900 { color: var(--color-text-primary); }
+main .text-slate-700, main .text-gray-700 { color: var(--color-text-secondary); }
+main .text-slate-600, main .text-gray-600 { color: var(--color-text-secondary); }
+main .text-slate-500, main .text-gray-500 { color: var(--color-text-secondary); }
+main .text-slate-400, main .text-gray-400 { color: var(--color-text-muted); }
+main .border-slate-200, main .border-gray-200 { border-color: var(--color-border); }
+.dark main .bg-slate-900 { background-color: var(--color-card); }
+.dark main .bg-slate-800 { background-color: var(--color-surface); }
+main .field-input { box-shadow: none; }
+main .field-input:focus { border-color: var(--clinical-teal); box-shadow: 0 0 0 3px rgba(40, 126, 121, 0.13); }
+
+/* Give the signed-in workspace a clear clinical console frame. */
+.app-sidebar {
+  background-color: #102b3a;
+  border-right-color: rgba(255,255,255,.09);
+}
+.app-sidebar nav a[aria-current="page"] {
+  color: #f4fbfa;
+  background: rgba(255,255,255,.065);
+}
+.app-sidebar nav a:hover { background: rgba(255,255,255,.055); }
+.app-topbar {
+  background-color: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/* The authentication panel keeps the same visual identity while reading as
+   a composed product introduction instead of a template gradient. */
+.min-h-screen > aside h2 { max-width: 12ch; font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1.04; }
+.min-h-screen > aside .blur-3xl { opacity: .32; }
+
+.dark .bg-blue-50, .dark .bg-blue-950\/40 { background-color: rgba(48, 87, 105, .25); }
+.dark .text-blue-300, .dark .text-blue-400 { color: #a7cbd7; }
+.dark .border-blue-800 { border-color: #3d6472; }
+
+@media (max-width: 1023px) {
+  .app-sidebar { box-shadow: 12px 0 36px rgba(5, 20, 27, .22); }
+}
+
+@media (max-width: 640px) {
+  .page-title { font-size: 1.55rem; }
+  .page-header { margin-bottom: 1.25rem; }
+  main { padding-bottom: 2rem; }
+}
